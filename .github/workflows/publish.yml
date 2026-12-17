@@ -52,4 +52,8 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       - name: npm 11.5.1 or newer (trusted publishing)
         run: npm install -g npm@^11.5.1
+      - name: Sync package.json version from the tag
+        # npm publishes the literal in package.json; take the release number from the tag
+        # so a tag alone is a release (same step as skforge and skseed).
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
       - run: npm publish --provenance --access public
