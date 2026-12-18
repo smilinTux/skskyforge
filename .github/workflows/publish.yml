@@ -30,6 +30,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Sync pyproject version from the tag
+        # pyproject.toml carried a fixed 1.1.0, so every tag after the first
+        # rebuilt 1.1.0 and PyPI refused the upload (400, file exists). Take
+        # the release number from the tag, as the npm job does.
+        run: |
+          set -euo pipefail
+          v="${GITHUB_REF_NAME#v}"
+          case "$v" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::not a release tag: $GITHUB_REF_NAME"; exit 1 ;; esac
+          sed -i "s/^version = \".*\"$/version = \"$v\"/" pyproject.toml
+          grep -n '^version = ' pyproject.toml
       - run: pip install build twine
       - run: python -m build
       - run: twine upload dist/*

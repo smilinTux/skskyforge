@@ -10,7 +10,14 @@ This file is part of SKSkyforge.
 Licensed under AGPL-3.0. See LICENSE for details.
 """
 
-__version__ = "1.0.0"
+from importlib.metadata import PackageNotFoundError, version as _dist_version
+
+try:
+    # One source: the installed distribution, whose version the release
+    # workflow sets from the tag.
+    __version__ = _dist_version("skskyforge")
+except PackageNotFoundError:  # running from a bare source tree
+    __version__ = "0.0.0+unknown"
 __author__ = "smilinTux"
 __license__ = "AGPL-3.0"
 
