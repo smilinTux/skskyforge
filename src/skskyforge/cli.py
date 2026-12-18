@@ -22,6 +22,7 @@ from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 from rich.table import Table
 
+from . import __version__
 from .calculators import calculate_life_path
 from .generators import generate_daily_entry
 from .models import (
@@ -54,7 +55,7 @@ def get_output_dir() -> Path:
 
 
 @click.group()
-@click.version_option(version="1.0.0", prog_name="SKSkyforge")
+@click.version_option(version=__version__, prog_name="SKSkyforge")
 def cli():
     """
     🌟 SKSkyforge - Sovereign Alignment Calendar Generator

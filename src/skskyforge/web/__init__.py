@@ -10,6 +10,7 @@ Licensed under AGPL-3.0. See LICENSE for details.
 
 from fastapi import FastAPI
 
+from .. import __version__
 from .routers import router
 
 
@@ -18,7 +19,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="SKSkyforge",
         description="Sovereign Alignment Calendar API",
-        version="1.1.0",
+        version=__version__,
     )
     app.include_router(router, prefix="/api")
     return app
